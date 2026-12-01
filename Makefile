@@ -363,6 +363,10 @@ test: pricing-snapshot ensure-embed-dir
 	go test $(GO_TEST_P_FLAG) -tags "fts5" ./... -skip '^TestActiveAppendGrowth$$' -v
 	go test -tags "fts5" ./cmd/perfsim -run '^TestActiveAppendGrowth$$' -v
 
+.PHONY: test-browser-sync-failures
+test-browser-sync-failures: pricing-snapshot ensure-embed-dir
+	go test $(GO_TEST_P_FLAG) -tags "fts5" ./internal/importer -run '^(TestSyncBrowserAdjacentFailures|TestSyncChatGPTFormatErrorReportedAfterListEnds|TestSyncChatGPTSingleUnsupportedDetail|TestSyncClaudeAIDetailProcessingFailureStreak|TestSyncGeminiRefusedConversationsDoNotEndRound)$$' -count=1
+
 .PHONY: test-message-usage-counters
 test-message-usage-counters: pricing-snapshot ensure-embed-dir
 	go test $(GO_TEST_P_FLAG) -tags "fts5" ./internal/db -run 'UsageCounter|^TestOpenLegacySchemasPreservesArchiveAndRequestsResync$$' -count=1
