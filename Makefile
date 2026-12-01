@@ -363,12 +363,6 @@ test: pricing-snapshot ensure-embed-dir
 	go test $(GO_TEST_P_FLAG) -tags "fts5" ./... -skip '^TestActiveAppendGrowth$$' -v
 	go test -tags "fts5" ./cmd/perfsim -run '^TestActiveAppendGrowth$$' -v
 
-# Focused compaction storage, daemon, and CLI tests.
-.PHONY: test-compact
-COMPACT_TEST_PATTERN ?= Test(Compact|RecoverCompact|RestoreOriginal|DataCompact|ForegroundCompact|RequestDBCompact|DBCompact|ParseDaemonPushSSE)
-test-compact: pricing-snapshot ensure-embed-dir
-	go test $(GO_TEST_P_FLAG) -tags "fts5" ./internal/db ./internal/server ./cmd/agentsview -run '$(COMPACT_TEST_PATTERN)' -count=1
-
 .PHONY: test-message-usage-counters
 test-message-usage-counters: pricing-snapshot ensure-embed-dir
 	go test $(GO_TEST_P_FLAG) -tags "fts5" ./internal/db -run 'UsageCounter|^TestOpenLegacySchemasPreservesArchiveAndRequestsResync$$' -count=1
